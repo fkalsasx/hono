@@ -146,6 +146,15 @@ describe('url', () => {
       expect(getPath({ url } as Request)).toBe(expected)
     })
 
+    it.each([
+      'http://example.com',
+      'https://example.com',
+      'http://example.com:8080',
+      'http://example.com?name=foo',
+    ])('getPath - URL without trailing path slash - %s', (url) => {
+      expect(getPath({ url } as Request)).toBe('/')
+    })
+
     it('getPath - with fragment', () => {
       let path = getPath(new Request('https://example.com/users/#user-list'))
       expect(path).toBe('/users/')
